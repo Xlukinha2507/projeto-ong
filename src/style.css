@@ -1,0 +1,44 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+  color: #1e293b;
+}
+
+.container {
+  max-width: 700px;
+  margin: 100px auto;
+  padding: 40px;
+  text-align: center;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+h1 {
+  margin-bottom: 15px;
+}
+
+#status {
+  margin-top: 30px;
+  padding: 18px;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+.sucesso {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.erro {
+  color: #991b1b;
+  background: #fee2e2;
+}
+
