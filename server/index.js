@@ -6,10 +6,9 @@ const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
 
-app.get("/api/health", (req, res) => {
+app.get("/", (req, res) => {
   res.json({
-    status: "ok",
-    message: "API da ONG funcionando!"
+    message: "Bem-vindo à API do Projeto Mãos que Ajudam!"
   });
 });
 
