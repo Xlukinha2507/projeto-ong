@@ -64,3 +64,12 @@ Retorna o status de funcionamento da API.
 ## Autor
 
 Projeto acadêmico desenvolvido para a Unimar.
+## Integração Frontend e API
+
+O frontend utiliza a função fetch() para consultar
+a rota GET /api/health.
+
+O Vite utiliza um proxy para encaminhar as requisições
+/api para o servidor Express na porta 3000.
+
+O status da API é exibido automaticamente na página inicial.
