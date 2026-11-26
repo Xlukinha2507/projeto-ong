@@ -1,44 +1,299 @@
+:root {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #24332b;
+  background: #f4f7f5;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  font-smooth: always;
+}
 
 * {
-  margin: 0;
-  padding: 0;
   box-sizing: border-box;
 }
 
 body {
-  font-family: Arial, sans-serif;
-  background: #f1f5f9;
-  color: #1e293b;
+  margin: 0;
+  min-width: 320px;
 }
 
-.container {
-  max-width: 700px;
-  margin: 100px auto;
-  padding: 40px;
-  text-align: center;
-  background: white;
-  border-radius: 12px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+.topo {
+  background: #176b45;
+  color: white;
+  padding: 20px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
 }
 
-h1 {
-  margin-bottom: 15px;
+.marca {
+  color: white;
+  font-size: 22px;
+  font-weight: bold;
+  text-decoration: none;
 }
 
-#status {
-  margin-top: 30px;
-  padding: 18px;
-  border-radius: 8px;
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
   font-weight: bold;
 }
 
-.sucesso {
-  color: #166534;
-  background: #dcfce7;
+nav a:hover,
+nav a[aria-current="page"] {
+  text-decoration: underline;
 }
 
-.erro {
-  color: #991b1b;
-  background: #fee2e2;
+#app {
+  width: min(1100px, 92%);
+  margin: 35px auto;
+  min-height: 65vh;
 }
 
+h1 {
+  color: #176b45;
+  margin-bottom: 25px;
+}
+
+h2 {
+  margin-top: 0;
+}
+
+.cartao {
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgb(0 0 0 / 7%);
+}
+
+.layout-doadores {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 25px;
+  align-items: start;
+}
+
+form label {
+  display: block;
+  margin-bottom: 16px;
+  font-weight: bold;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 12px;
+  margin-top: 7px;
+  border: 1px solid #ccd8d0;
+  border-radius: 7px;
+  font: inherit;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid #176b45;
+  border-color: #176b45;
+}
+
+.opcional,
+.detalhe,
+.unidade {
+  color: #718078;
+  font-size: 14px;
+  font-weight: normal;
+}
+
+.lista {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 15px;
+}
+
+.lista .cartao {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+button,
+.botao {
+  border: none;
+  border-radius: 7px;
+  background: #176b45;
+  color: white;
+  padding: 12px 18px;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+
+button:hover,
+.botao:hover {
+  background: #105437;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.secundario {
+  background: #e6eee9;
+  color: #176b45;
+}
+
+.secundario:hover {
+  background: #d3e2d8;
+}
+
+.perigo {
+  background: #b83232;
+}
+
+.perigo:hover {
+  background: #8f2020;
+}
+
+.mensagem {
+  padding: 12px;
+  border-radius: 7px;
+  margin-top: 15px;
+}
+
+.mensagem.sucesso {
+  background: #d9f3e3;
+  color: #176b45;
+}
+
+.mensagem.erro {
+  background: #ffe1e1;
+  color: #a32222;
+}
+
+.estado {
+  padding: 20px;
+  color: #718078;
+  text-align: center;
+  background: white;
+  border-radius: 8px;
+}
+
+.rodape {
+  background: #e6eee9;
+  padding: 20px;
+  text-align: center;
+  color: #176b45;
+}
+
+.formulario-doacao {
+  max-width: 750px;
+}
+
+fieldset {
+  border: 1px solid #ccd8d0;
+  border-radius: 8px;
+  padding: 18px;
+  margin-bottom: 20px;
+}
+
+legend {
+  font-weight: bold;
+  color: #176b45;
+}
+
+.linha-item {
+  display: grid;
+  grid-template-columns: 2fr 1fr auto;
+  gap: 12px;
+  align-items: end;
+  margin-bottom: 15px;
+}
+
+.linha-item button {
+  margin-bottom: 16px;
+}
+
+.titulo-tela {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.doacao-topo {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.itens {
+  padding-left: 20px;
+}
+
+.itens li {
+  padding: 5px 0;
+}
+
+.qtd {
+  font-weight: bold;
+  margin-right: 8px;
+}
+
+.observacao {
+  color: #718078;
+  font-style: italic;
+}
+
+.resumo {
+  color: #718078;
+}
+
+@media (max-width: 700px) {
+  .topo {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  nav {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .layout-doadores {
+    grid-template-columns: 1fr;
+  }
+
+  .linha-item {
+    grid-template-columns: 1fr;
+  }
+
+  .linha-item button {
+    margin-bottom: 10px;
+  }
+
+  .titulo-tela {
+    align-items: flex-start;
+  }
+}

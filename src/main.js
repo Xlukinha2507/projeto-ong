@@ -1,35 +1,45 @@
+import "./style.css";
 
-import './style.css'
+import { verificarSaude } from "./api.js";
+import { telaDoadores } from "./pages/doadores.js";
+import { telaDoacoes, telaNovaDoacao } from "./pages/doacoes.js";
 
-document.querySelector('#app').innerHTML = `
-  <main class="container">
-    <h1>Projeto Mãos que Ajudam</h1>
-<p>Transformando vidas através da solidariedade.</p>
+const app = document.querySelector("#app");
 
-    <div id="status">
-      Verificando conexão com a API...
-    </div>
-  </main>
-`
+// Rotas disponíveis no sistema.
+const rotas = {
+  "#/doadores": telaDoadores,
+  "#/doacoes/nova": telaNovaDoacao,
+  "#/doacoes": telaDoacoes,
+};
 
-async function verificarAPI() {
-  const status = document.querySelector('#status')
+// Controla a navegação entre as telas.
+function navegar() {
+  const rota = rotas[location.hash] ? location.hash : "#/doadores";
 
-  try {
-    const resposta = await fetch('/api/health')
-    const dados = await resposta.json()
-
-    if (resposta.ok && dados.status === 'ok') {
-      status.textContent = 'Status da API: ok'
-      status.className = 'sucesso'
+  for (const link of document.querySelectorAll("nav a")) {
+    if (link.getAttribute("href") === rota) {
+      link.setAttribute("aria-current", "page");
     } else {
-      throw new Error('API indisponível')
+      link.removeAttribute("aria-current");
     }
-  } catch (erro) {
-    status.textContent = 'Status da API: erro'
-    status.className = 'erro'
   }
+
+  rotas[rota](app);
 }
 
-verificarAPI()
+// Detecta quando o usuário troca de tela.
+window.addEventListener("hashchange", navegar);
 
+navegar();
+
+// Verifica se a API e o banco estão funcionando.
+const statusApi = document.querySelector("#status-api");
+
+verificarSaude()
+  .then((saude) => {
+    statusApi.textContent = `${saude.status}, banco: ${saude.banco}`;
+  })
+  .catch(() => {
+    statusApi.textContent = "fora do ar";
+  });
