@@ -1,13 +1,30 @@
 // Todas as chamadas à API passam por este arquivo.
 
+const CHAVE_TOKEN = "token";
+
+export function obterToken() {
+  return localStorage.getItem(CHAVE_TOKEN);
+}
+
+export function salvarToken(token) {
+  localStorage.setItem(CHAVE_TOKEN, token);
+}
+
+export function sair() {
+  localStorage.removeItem(CHAVE_TOKEN);
+}
+
 async function requisicao(caminho, opcoes = {}) {
   let resposta;
+
+  const token = obterToken();
 
   try {
     resposta = await fetch(`/api${caminho}`, {
       ...opcoes,
       headers: {
         "Content-Type": "application/json",
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
         ...opcoes.headers,
       },
     });
@@ -22,12 +39,29 @@ async function requisicao(caminho, opcoes = {}) {
   const dados = await resposta.json().catch(() => null);
 
   if (!resposta.ok) {
+    if (resposta.status === 401 && token) {
+      sair();
+      window.location.hash = "#/login";
+    }
+
     throw new Error(
       dados?.erro ?? `A API não respondeu (erro ${resposta.status}).`,
     );
   }
 
   return dados;
+}
+
+// AUTENTICAÇÃO
+export async function realizarLogin(email, senha) {
+  const dados = await requisicao("/auth/login", {
+    method: "POST",
+    body: JSON.stringify({ email, senha }),
+  });
+
+  salvarToken(dados.token);
+
+  return dados.usuario;
 }
 
 // DOADORES

@@ -17,3 +17,9 @@ INSERT INTO item (id_categoria, nome, quantidade, unidade) VALUES
 (3, 'Sabonete', 60, 'unidades'),
 (3, 'Creme dental', 40, 'unidades'),
 (4, 'Detergente', 30, 'unidades');
+INSERT INTO usuario (nome, email, senha_hash)
+VALUES (
+    'Voluntário Demo',
+    'voluntario@exemplo.com',
+    '$2b$10$PJp/q/QGmu.EJIkB8X2t4u42fLroamcnDqNznOzmtGEkL.EL8/Ouq'
+);

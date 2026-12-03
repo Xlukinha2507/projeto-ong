@@ -172,9 +172,9 @@ export async function telaNovaDoacao(app) {
       const nova = await registrarDoacao(doacao);
 
       mostrarMensagem(
-        msg,
-        `Doação nº ${nova.id_doacao} registrada com ${nova.itens.length} item(ns).`,
-      );
+  msg,
+  `Doação nº ${nova.id_doacao} registrada com ${doacao.itens.length} item(ns).`,
+);
 
       form.reset();
       form.elements.data_doacao.value = hoje();

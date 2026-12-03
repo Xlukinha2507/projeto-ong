@@ -1,21 +1,54 @@
 import "./style.css";
 
-import { verificarSaude } from "./api.js";
+import {
+  obterToken,
+  sair,
+  verificarSaude,
+} from "./api.js";
+
+import { telaLogin } from "./pages/login.js";
 import { telaDoadores } from "./pages/doadores.js";
-import { telaDoacoes, telaNovaDoacao } from "./pages/doacoes.js";
+import {
+  telaDoacoes,
+  telaNovaDoacao,
+} from "./pages/doacoes.js";
 
 const app = document.querySelector("#app");
 
-// Rotas disponíveis no sistema.
 const rotas = {
+  "#/login": telaLogin,
   "#/doadores": telaDoadores,
   "#/doacoes/nova": telaNovaDoacao,
   "#/doacoes": telaDoacoes,
 };
 
-// Controla a navegação entre as telas.
 function navegar() {
-  const rota = rotas[location.hash] ? location.hash : "#/doadores";
+  const hash = location.hash || "#/login";
+  const autenticado = Boolean(obterToken());
+
+  if (!autenticado && hash !== "#/login") {
+    location.hash = "#/login";
+    return;
+  }
+
+  if (autenticado && hash === "#/login") {
+    location.hash = "#/doadores";
+    return;
+  }
+
+  const rota = rotas[hash] ? hash : "#/login";
+
+  const nav = document.querySelector("nav");
+
+  if (nav) {
+    nav.hidden = !autenticado;
+  }
+
+  const botaoSair = document.querySelector("#botao-sair");
+
+  if (botaoSair) {
+    botaoSair.hidden = !autenticado;
+  }
 
   for (const link of document.querySelectorAll("nav a")) {
     if (link.getAttribute("href") === rota) {
@@ -28,18 +61,23 @@ function navegar() {
   rotas[rota](app);
 }
 
-// Detecta quando o usuário troca de tela.
 window.addEventListener("hashchange", navegar);
+
+document.querySelector("#botao-sair")?.addEventListener("click", () => {
+  sair();
+  location.hash = "#/login";
+});
 
 navegar();
 
-// Verifica se a API e o banco estão funcionando.
 const statusApi = document.querySelector("#status-api");
 
-verificarSaude()
-  .then((saude) => {
-    statusApi.textContent = `${saude.status}, banco: ${saude.banco}`;
-  })
-  .catch(() => {
-    statusApi.textContent = "fora do ar";
-  });
+if (statusApi) {
+  verificarSaude()
+    .then((saude) => {
+      statusApi.textContent = `${saude.status}, banco: ${saude.banco}`;
+    })
+    .catch(() => {
+      statusApi.textContent = "fora do ar";
+    });
+}

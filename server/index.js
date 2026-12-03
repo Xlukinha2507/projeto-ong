@@ -1,10 +1,98 @@
 import express from "express";
 import { db } from "./database.js";
+import bcrypt from "bcryptjs";
+import jwt from "jsonwebtoken";
+import { autenticar } from "./auth.js";
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
+
+// ==========================================
+// LOGIN COM JWT
+// ==========================================
+
+app.post("/api/auth/login", async (req, res) => {
+  try {
+    const { email, senha } = req.body;
+
+    if (!email || !senha) {
+      return res.status(400).json({
+        erro: "Informe o e-mail e a senha.",
+      });
+    }
+
+    const [usuarios] = await db.execute(
+      `SELECT id_usuario, nome, email, senha_hash
+       FROM usuario
+       WHERE email = ?`,
+      [email.trim()],
+    );
+
+    if (usuarios.length === 0) {
+      return res.status(401).json({
+        erro: "E-mail ou senha inválidos.",
+      });
+    }
+
+    const usuario = usuarios[0];
+
+    const senhaValida = await bcrypt.compare(
+      senha,
+      usuario.senha_hash,
+    );
+
+    if (!senhaValida) {
+      return res.status(401).json({
+        erro: "E-mail ou senha inválidos.",
+      });
+    }
+
+    const token = jwt.sign(
+      {
+        id_usuario: usuario.id_usuario,
+        nome: usuario.nome,
+        email: usuario.email,
+      },
+      process.env.JWT_SECRET,
+      {
+        expiresIn: process.env.JWT_EXPIRES_IN || "8h",
+      },
+    );
+
+    res.json({
+      mensagem: "Login realizado com sucesso!",
+      token,
+      usuario: {
+        id_usuario: usuario.id_usuario,
+        nome: usuario.nome,
+        email: usuario.email,
+      },
+    });
+  } catch (erro) {
+    console.error("Erro no login:", erro);
+
+    res.status(500).json({
+      erro: "Erro interno ao realizar login.",
+    });
+  }
+});
+
+// ==========================================
+// PROTEGER ROTAS DA API
+// ==========================================
+
+app.use("/api", (req, res, next) => {
+  if (
+    req.path === "/health" ||
+    req.path === "/auth/login"
+  ) {
+    return next();
+  }
+
+  return autenticar(req, res, next);
+});
 
 // ==========================================
 // VERIFICAR API E BANCO DE DADOS
@@ -52,7 +140,45 @@ app.get("/api/doadores", async (req, res) => {
     res.json(doadores);
   } catch (erro) {
     console.error(erro);
-    res.status(500).json({ erro: "Erro ao listar doadores." });
+
+    res.status(500).json({
+      erro: "Erro ao listar doadores.",
+    });
+  }
+});
+
+// ==========================================
+// BUSCAR DOADOR POR ID
+// ==========================================
+
+app.get("/api/doadores/:id", async (req, res) => {
+  try {
+    const id = Number(req.params.id);
+
+    if (!Number.isInteger(id) || id <= 0) {
+      return res.status(400).json({
+        erro: "ID inválido.",
+      });
+    }
+
+    const [doadores] = await db.execute(
+      "SELECT * FROM doador WHERE id_doador = ?",
+      [id],
+    );
+
+    if (doadores.length === 0) {
+      return res.status(404).json({
+        erro: "Doador não encontrado.",
+      });
+    }
+
+    res.json(doadores[0]);
+  } catch (erro) {
+    console.error(erro);
+
+    res.status(500).json({
+      erro: "Erro ao buscar doador.",
+    });
   }
 });
 
@@ -94,7 +220,10 @@ app.post("/api/doadores", async (req, res) => {
     }
 
     console.error(erro);
-    res.status(500).json({ erro: "Erro ao cadastrar doador." });
+
+    res.status(500).json({
+      erro: "Erro ao cadastrar doador.",
+    });
   }
 });
 
@@ -108,7 +237,9 @@ app.put("/api/doadores/:id", async (req, res) => {
     const { nome, email, telefone } = req.body;
 
     if (!Number.isInteger(id) || id <= 0) {
-      return res.status(400).json({ erro: "ID inválido." });
+      return res.status(400).json({
+        erro: "ID inválido.",
+      });
     }
 
     if (typeof nome !== "string" || !nome.trim()) {
@@ -149,7 +280,10 @@ app.put("/api/doadores/:id", async (req, res) => {
     }
 
     console.error(erro);
-    res.status(500).json({ erro: "Erro ao atualizar doador." });
+
+    res.status(500).json({
+      erro: "Erro ao atualizar doador.",
+    });
   }
 });
 
@@ -162,7 +296,9 @@ app.delete("/api/doadores/:id", async (req, res) => {
     const id = Number(req.params.id);
 
     if (!Number.isInteger(id) || id <= 0) {
-      return res.status(400).json({ erro: "ID inválido." });
+      return res.status(400).json({
+        erro: "ID inválido.",
+      });
     }
 
     const [resultado] = await db.execute(
@@ -185,7 +321,10 @@ app.delete("/api/doadores/:id", async (req, res) => {
     }
 
     console.error(erro);
-    res.status(500).json({ erro: "Erro ao excluir doador." });
+
+    res.status(500).json({
+      erro: "Erro ao excluir doador.",
+    });
   }
 });
 
@@ -217,6 +356,7 @@ app.get("/api/itens", async (req, res) => {
     });
   }
 });
+
 // ==========================================
 // LISTAR DOAÇÕES
 // ==========================================
@@ -270,6 +410,72 @@ app.get("/api/doacoes", async (req, res) => {
 });
 
 // ==========================================
+// BUSCAR DOAÇÃO POR ID
+// ==========================================
+
+app.get("/api/doacoes/:id", async (req, res) => {
+  try {
+    const id = Number(req.params.id);
+
+    if (!Number.isInteger(id) || id <= 0) {
+      return res.status(400).json({
+        erro: "ID inválido.",
+      });
+    }
+
+    const [doacoes] = await db.execute(
+      `SELECT
+        d.id_doacao,
+        d.id_doador,
+        DATE_FORMAT(d.data_doacao, '%Y-%m-%d') AS data_doacao,
+        d.descricao AS observacao,
+        doador.nome AS nome_doador
+      FROM doacao d
+      INNER JOIN doador
+        ON d.id_doador = doador.id_doador
+      WHERE d.id_doacao = ?`,
+      [id],
+    );
+
+    if (doacoes.length === 0) {
+      return res.status(404).json({
+        erro: "Doação não encontrada.",
+      });
+    }
+
+    const [itens] = await db.execute(
+      `SELECT
+        i.id_item,
+        i.nome,
+        i.unidade,
+        di.quantidade
+      FROM doacao_item di
+      INNER JOIN item i
+        ON di.id_item = i.id_item
+      WHERE di.id_doacao = ?
+      ORDER BY i.nome`,
+      [id],
+    );
+
+    const doacao = {
+      ...doacoes[0],
+      doador: {
+        nome: doacoes[0].nome_doador,
+      },
+      itens,
+    };
+
+    res.json(doacao);
+  } catch (erro) {
+    console.error("Erro ao buscar doação:", erro);
+
+    res.status(500).json({
+      erro: "Erro ao buscar doação.",
+    });
+  }
+});
+
+// ==========================================
 // REGISTRAR DOAÇÃO
 // ==========================================
 
@@ -282,15 +488,17 @@ app.post("/api/doacoes", async (req, res) => {
     });
   }
 
-  if (
-    typeof data_doacao !== "string" ||
-    !/^\d{4}-\d{2}-\d{2}$/.test(data_doacao) ||
-    new Date(`${data_doacao}T00:00:00Z`).toISOString().slice(0, 10) !== data_doacao
-  ) {
-    return res.status(400).json({
-      erro: "Informe uma data válida.",
-    });
-  }
+  const dataValida =
+  typeof data_doacao === "string" &&
+  /^\d{4}-\d{2}-\d{2}$/.test(data_doacao) &&
+  !Number.isNaN(Date.parse(`${data_doacao}T00:00:00Z`)) &&
+  new Date(`${data_doacao}T00:00:00Z`).toISOString().slice(0, 10) === data_doacao;
+
+if (!dataValida) {
+  return res.status(400).json({
+    erro: "Informe uma data válida.",
+  });
+}
 
   if (!Array.isArray(itens) || itens.length === 0) {
     return res.status(400).json({
@@ -407,6 +615,7 @@ app.post("/api/doacoes", async (req, res) => {
     }
   }
 });
+
 // ==========================================
 // INICIAR SERVIDOR
 // ==========================================

@@ -19,14 +19,19 @@ Promover ações solidárias, arrecadação de alimentos, doação de roupas e a
 - MySQL
 - HTML
 - CSS
+- JSON Web Token (JWT)
+- bcryptjs
 - Git e GitHub
 
 ## Funcionalidades
 
+- Login de usuários com autenticação JWT.
+- Proteção das rotas da API por token.
+- Logout do sistema.
 - Cadastro, edição, listagem e exclusão de doadores.
 - Listagem de itens disponíveis.
 - Registro de doações com vários itens.
-- Listagem das doações registradas.
+- Listagem e consulta de doações registradas.
 - Integração entre frontend, API e banco de dados.
 
 ## Como executar o projeto
@@ -68,16 +73,20 @@ DB_HOST=localhost
 DB_USER=root
 DB_PASSWORD=sua_senha
 DB_NAME=maos_que_ajudam
+JWT_SECRET=uma_chave_secreta_segura
+JWT_EXPIRES_IN=8h
 ```
 
-Substitua `sua_senha` pela senha configurada no MySQL.
+Substitua os valores de acordo com a configuração do seu ambiente.
+
+**Importante:** não compartilhe o arquivo `.env`, pois ele contém informações de acesso e segurança.
 
 ### 5. Iniciar a API
 
-No primeiro terminal:
+No primeiro terminal, execute:
 
 ```bash
-pnpm run api
+node --env-file=.env server/index.js
 ```
 
 A API ficará disponível em:
@@ -96,20 +105,51 @@ Acesse no navegador:
 
 `http://localhost:5173`
 
+## Usuário para demonstração
+
+Utilize as seguintes credenciais para acessar o sistema:
+
+- **E-mail:** voluntario@exemplo.com
+- **Senha:** conectadoa123
+
 ## Rotas da API
 
-- `GET /api/health` — verifica o funcionamento da API e do banco de dados.
+### Autenticação
+
+- `POST /api/auth/login` — realiza o login e retorna um token JWT.
+
+### Doadores
+
 - `GET /api/doadores` — lista os doadores.
 - `POST /api/doadores` — cadastra um doador.
 - `PUT /api/doadores/:id` — atualiza um doador.
 - `DELETE /api/doadores/:id` — exclui um doador.
+
+### Itens
+
 - `GET /api/itens` — lista os itens disponíveis.
+
+### Doações
+
 - `GET /api/doacoes` — lista as doações registradas.
+- `GET /api/doacoes/:id` — consulta uma doação específica.
 - `POST /api/doacoes` — registra uma nova doação.
 
-## Observações
+### Saúde da API
 
-O sistema não possui autenticação de usuários nesta versão.
+- `GET /api/health` — verifica o funcionamento da API e da conexão com o banco de dados.
+
+**Observação:** as rotas protegidas exigem autenticação por meio do cabeçalho `Authorization: Bearer TOKEN`.
+
+## Compilação para produção
+
+Para verificar a compilação do frontend, execute:
+
+```bash
+pnpm build
+```
+
+Os arquivos de produção serão gerados na pasta `dist`.
 
 ## Autor
 

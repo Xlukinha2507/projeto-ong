@@ -1,0 +1,525 @@
+@token =
+
+### TESTE 1 - LOGIN JWT
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "voluntario@exemplo.com",
+  "senha": "conectadoa123"
+}
+
+### TESTE 2 - ACESSO SEM TOKEN
+GET http://localhost:3000/api/doadores
+
+### TESTE 3 - ACESSO COM TOKEN
+GET http://localhost:3000/api/doadores
+Authorization: Bearer {{token}}
+
+### TESTE 4 - CADASTRAR DOADOR COM TOKEN
+POST http://localhost:3000/api/doadores
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "nome": "Doador Teste",
+  "email": "teste.doador@exemplo.com",
+  "telefone": "14999999999"
+}
+
+### TESTE 5 - LISTAR DOADORES COM TOKEN
+GET http://localhost:3000/api/doadores
+Authorization: Bearer {{token}}
+
+### TESTE 6 - BUSCAR DOADOR POR ID
+GET http://localhost:3000/api/doadores/2
+Authorization: Bearer {{token}}
+
+### TESTE 7 - EDITAR DOADOR
+PUT http://localhost:3000/api/doadores/2
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nome": "Doador Atualizado",
+  "email": "doador@teste.com",
+  "telefone": "14999999999"
+}
+
+### TESTE 1 - EXCLUIR DOADOR 5
+DELETE http://localhost:3000/api/doadores/5
+Authorization: Bearer {{token}}
+
+### TESTE 2 - CONSULTAR DOADOR 5
+GET http://localhost:3000/api/doadores/5
+Authorization: Bearer {{token}}
+
+### TESTE 9 - CADASTRAR DOADOR
+POST http://localhost:3000/api/doadores
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nome": "Lucas Teste",
+  "email": "lucas.teste@email.com",
+  "telefone": "14999999999"
+}
+
+### TESTE 10 - LISTAR DOADORES
+GET http://localhost:3000/api/doadores
+Authorization: Bearer {{token}}
+
+### TESTE 11 - ACESSO SEM TOKEN
+GET http://localhost:3000/api/doadores
+
+### TESTE 12 - TOKEN INVÁLIDO
+GET http://localhost:3000/api/doadores
+Authorization: Bearer token_invalido_123
+
+### TESTE 13 - TOKEN EXPIRADO
+GET http://localhost:3000/api/doadores
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxfQ.invalid
+
+### TESTE 14 - LISTAR ITENS COM TOKEN
+GET http://localhost:3000/api/itens
+Authorization: Bearer {{token}}
+
+### TESTE 15 - LISTAR DOAÇÕES
+GET http://localhost:3000/api/doacoes
+Authorization: Bearer {{token}}
+
+### TESTE 16A - LISTAR DOADORES
+GET http://localhost:3000/api/doadores
+Authorization: Bearer {{token}}
+
+### TESTE 16B - LISTAR ITENS
+GET http://localhost:3000/api/itens
+Authorization: Bearer {{token}}
+
+### TESTE 17 - CADASTRAR DOADOR
+POST http://localhost:3000/api/doadores
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nome": "Doador Teste",
+  "email": "doador17@teste.com",
+  "telefone": "14999999999"
+}
+
+### TESTE 19 - LISTAR DOADORES
+GET http://localhost:3000/api/doadores
+Authorization: Bearer {{token}}
+
+### TESTE 20 - REGISTRAR DOAÇÃO
+POST http://localhost:3000/api/doacoes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "id_doador": 12,
+  "data_doacao": "2026-12-03",
+  "observacao": "Doação de teste do projeto",
+  "itens": [
+    {
+      "id_item": 1,
+      "quantidade": 5
+    },
+    {
+      "id_item": 2,
+      "quantidade": 3
+    }
+  ]
+}
+
+### TESTE 21 - CONSULTAR DOAÇÕES
+GET http://localhost:3000/api/doacoes
+Authorization: Bearer {{token}}
+
+### TESTE 22 - DOAÇÕES SEM TOKEN
+GET http://localhost:3000/api/doacoes
+
+### TESTE 23 - DOAÇÕES COM TOKEN INVÁLIDO
+GET http://localhost:3000/api/doacoes
+Authorization: Bearer token_falso_123
+
+### TESTE 24 - REGISTRAR DOAÇÃO SEM TOKEN
+POST http://localhost:3000/api/doacoes
+Content-Type: application/json
+
+{
+  "id_doador": 12,
+  "data_doacao": "2026-12-03",
+  "observacao": "Teste sem autenticação",
+  "itens": [
+    {
+      "id_item": 1,
+      "quantidade": 2
+    }
+  ]
+}
+
+### TESTE 25 - REGISTRAR DOAÇÃO COM TOKEN INVÁLIDO
+POST http://localhost:3000/api/doacoes
+Authorization: Bearer token_falso_123
+Content-Type: application/json
+
+{
+  "id_doador": 12,
+  "data_doacao": "2026-12-03",
+  "observacao": "Teste com token inválido",
+  "itens": [
+    {
+      "id_item": 1,
+      "quantidade": 2
+    }
+  ]
+}
+
+### TESTE 26 - REGISTRAR DOAÇÃO COM DOADOR INEXISTENTE
+POST http://localhost:3000/api/doacoes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "id_doador": 99999,
+  "data_doacao": "2026-12-03",
+  "observacao": "Teste com doador inexistente",
+  "itens": [
+    {
+      "id_item": 1,
+      "quantidade": 2
+    }
+  ]
+}
+
+### TESTE 27 - REGISTRAR DOAÇÃO COM ITEM INEXISTENTE
+POST http://localhost:3000/api/doacoes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "id_doador": 12,
+  "data_doacao": "2026-12-03",
+  "observacao": "Teste com item inexistente",
+  "itens": [
+    {
+      "id_item": 99999,
+      "quantidade": 2
+    }
+  ]
+}
+
+### TESTE 28 - REGISTRAR DOAÇÃO COM QUANTIDADE ZERO
+POST http://localhost:3000/api/doacoes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "id_doador": 12,
+  "data_doacao": "2026-12-03",
+  "observacao": "Teste com quantidade zero",
+  "itens": [
+    {
+      "id_item": 1,
+      "quantidade": 0
+    }
+  ]
+}
+
+### TESTE 29 - REGISTRAR DOAÇÃO COM QUANTIDADE NEGATIVA
+POST http://localhost:3000/api/doacoes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "id_doador": 12,
+  "data_doacao": "2026-12-03",
+  "observacao": "Teste com quantidade negativa",
+  "itens": [
+    {
+      "id_item": 1,
+      "quantidade": -5
+    }
+  ]
+}
+
+### TESTE 30 - REGISTRAR DOAÇÃO SEM ITENS
+POST http://localhost:3000/api/doacoes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "id_doador": 12,
+  "data_doacao": "2026-12-03",
+  "observacao": "Teste de doação sem itens",
+  "itens": []
+}
+
+### TESTE 31 - REGISTRAR DOAÇÃO COM QUANTIDADE DECIMAL
+POST http://localhost:3000/api/doacoes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "id_doador": 12,
+  "data_doacao": "2026-12-03",
+  "observacao": "Teste com quantidade decimal",
+  "itens": [
+    {
+      "id_item": 1,
+      "quantidade": 2.5
+    }
+  ]
+}
+
+### TESTE 32 - REGISTRAR DOAÇÃO COM DADOS VÁLIDOS
+POST http://localhost:3000/api/doacoes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "id_doador": 12,
+  "data_doacao": "2026-12-03",
+  "observacao": "Teste de doação válida",
+  "itens": [
+    {
+      "id_item": 1,
+      "quantidade": 2
+    },
+    {
+      "id_item": 2,
+      "quantidade": 3
+    }
+  ]
+}
+
+### TESTE 33 - CONSULTAR DOAÇÕES APÓS NOVO CADASTRO
+GET http://localhost:3000/api/doacoes
+Authorization: Bearer {{token}}
+
+### TESTE 34 - BUSCAR DOAÇÃO POR ID
+GET http://localhost:3000/api/doacoes/2
+Authorization: Bearer {{token}}
+
+### TESTE 35 - BUSCAR DOAÇÃO INEXISTENTE
+GET http://localhost:3000/api/doacoes/99999
+Authorization: Bearer {{token}}
+
+### TESTE 36 - BUSCAR DOAÇÃO COM ID INVÁLIDO
+GET http://localhost:3000/api/doacoes/abc
+Authorization: Bearer {{token}}
+
+### TESTE 37 - BUSCAR DOAÇÃO SEM TOKEN
+GET http://localhost:3000/api/doacoes/2
+
+### TESTE 38 - BUSCAR DOAÇÃO COM TOKEN INVÁLIDO
+GET http://localhost:3000/api/doacoes/2
+Authorization: Bearer token_falso_123
+
+### TESTE 39 - BUSCAR DOAÇÃO COM ID ZERO
+GET http://localhost:3000/api/doacoes/0
+Authorization: Bearer {{token}}
+
+### TESTE 40 - BUSCAR DOAÇÃO COM ID NEGATIVO
+GET http://localhost:3000/api/doacoes/-1
+Authorization: Bearer {{token}}
+
+### TESTE 41 - LISTAR DOAÇÕES COM TOKEN VÁLIDO
+GET http://localhost:3000/api/doacoes
+Authorization: Bearer {{token}}
+
+### TESTE 42 - LISTAR DOAÇÕES COM TOKEN EXPIRADO
+GET http://localhost:3000/api/doacoes
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJpZCI6MSwiaWF0IjoxfQ.invalid
+
+### TESTE 43 - CONFERIR ITENS DA DOAÇÃO
+GET http://localhost:3000/api/doacoes/1
+Authorization: Bearer {{token}}
+
+### TESTE 44 - CONSULTAR DOAÇÃO ID 2
+GET http://localhost:3000/api/doacoes/2
+Authorization: Bearer {{token}}
+
+### TESTE 45 - REGISTRAR DOAÇÃO COM ITEM DUPLICADO
+POST http://localhost:3000/api/doacoes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "id_doador": 12,
+  "data_doacao": "2026-12-03",
+  "observacao": "Teste de item duplicado",
+  "itens": [
+    {
+      "id_item": 1,
+      "quantidade": 2
+    },
+    {
+      "id_item": 1,
+      "quantidade": 3
+    }
+  ]
+}
+
+### TESTE 46 - REGISTRAR DOAÇÃO SEM DOADOR
+POST http://localhost:3000/api/doacoes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "data_doacao": "2026-12-03",
+  "observacao": "Teste sem informar doador",
+  "itens": [
+    {
+      "id_item": 1,
+      "quantidade": 2
+    }
+  ]
+}
+
+### TESTE 47 - REGISTRAR DOAÇÃO SEM DATA
+POST http://localhost:3000/api/doacoes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "id_doador": 12,
+  "observacao": "Teste sem data",
+  "itens": [
+    {
+      "id_item": 1,
+      "quantidade": 2
+    }
+  ]
+}
+
+### TESTE 48 - REGISTRAR DOAÇÃO COM DATA INVÁLIDA
+POST http://localhost:3000/api/doacoes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "id_doador": 12,
+  "data_doacao": "2026-15-40",
+  "observacao": "Teste com data inválida",
+  "itens": [
+    {
+      "id_item": 1,
+      "quantidade": 2
+    }
+  ]
+}
+
+### TESTE 49 - REGISTRAR DOAÇÃO COM FORMATO DE DATA INCORRETO
+POST http://localhost:3000/api/doacoes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "id_doador": 12,
+  "data_doacao": "03/12/2026",
+  "observacao": "Teste com formato incorreto",
+  "itens": [
+    {
+      "id_item": 1,
+      "quantidade": 2
+    }
+  ]
+}
+
+### TESTE 50 - REGISTRAR DOAÇÃO SEM OBSERVAÇÃO
+POST http://localhost:3000/api/doacoes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "id_doador": 12,
+  "data_doacao": "2026-12-03",
+  "itens": [
+    {
+      "id_item": 1,
+      "quantidade": 2
+    }
+  ]
+}
+
+### TESTE 51 - REGISTRAR DOAÇÃO COM OBSERVAÇÃO VAZIA
+POST http://localhost:3000/api/doacoes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "id_doador": 12,
+  "data_doacao": "2026-12-03",
+  "observacao": "",
+  "itens": [
+    {
+      "id_item": 1,
+      "quantidade": 2
+    }
+  ]
+}
+
+### TESTE 52 - REGISTRAR DOAÇÃO COM OBSERVAÇÃO EM BRANCO
+POST http://localhost:3000/api/doacoes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "id_doador": 12,
+  "data_doacao": "2026-12-03",
+  "observacao": "     ",
+  "itens": [
+    {
+      "id_item": 1,
+      "quantidade": 2
+    }
+  ]
+}
+
+### TESTE 53 - REGISTRAR DOAÇÃO COM QUANTIDADE ELEVADA
+POST http://localhost:3000/api/doacoes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "id_doador": 12,
+  "data_doacao": "2026-12-03",
+  "observacao": "Teste de quantidade elevada",
+  "itens": [
+    {
+      "id_item": 1,
+      "quantidade": 999999
+    }
+  ]
+}
+
+### TESTE 54 - REGISTRAR DOAÇÃO COM VÁRIOS ITENS
+POST http://localhost:3000/api/doacoes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "id_doador": 12,
+  "data_doacao": "2026-12-03",
+  "observacao": "Teste com três itens diferentes",
+  "itens": [
+    {
+      "id_item": 1,
+      "quantidade": 10
+    },
+    {
+      "id_item": 2,
+      "quantidade": 5
+    },
+    {
+      "id_item": 3,
+      "quantidade": 8
+    }
+  ]
+}
+
+### TESTE 55 - CONSULTAR DOAÇÃO COM TRÊS ITENS
+GET http://localhost:3000/api/doacoes/6
+Authorization: Bearer {{token}}
